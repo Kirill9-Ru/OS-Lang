@@ -1,0 +1,39 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "OS-Lang",
+    "scopeName": "source.oslang",
+    "patterns": [
+        {
+            "name": "comment.line.double-slash.oslang",
+            "match": "//.*$"
+        },
+        {
+            "name": "string.quoted.double.oslang",
+            "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+            "name": "keyword.control.oslang",
+            "match": "\\b(background|taskbar|window|panel|pixel|start_button|button|line|circle|text|progress_bar|let|color|if|else|for|in)\\b"
+        },
+        {
+            "name": "variable.parameter.oslang",
+            "match": "\\b(x|y|width|height|color|frame|title|value|size|max|background|id|on_click|x1|y1|x2|y2|radius)\\b"
+        },
+        {
+            "name": "variable.other.oslang",
+            "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+            "name": "constant.language.boolean.oslang",
+            "match": "\\b(true|false)\\b"
+        },
+        {
+            "name": "constant.other.color.oslang",
+            "match": "#[0-9A-Fa-f]{6}|\\b(slate|black|gray|orange|white|blue|red|green|yellow|transparent)\\b"
+        },
+        {
+            "name": "constant.numeric.oslang",
+            "match": "\\b[0-9]+\\b"
+        }
+    ]
+}
