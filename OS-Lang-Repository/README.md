@@ -11,16 +11,20 @@ OS-Lang is a small system-UI language that compiles `.os.lang` files into C draw
 - Button metadata and callback declarations for an OS input layer to consume.
 - VS Code syntax highlighting for `.os.lang`.
 
-## Compile
+## Build the native compiler
 
-Requires Java 11 or newer:
+Requires a C99 compiler and GNU Make:
 
 ```sh
-javac -d build src/Compiler.java
-java -cp build Compiler examples/kernel.os.lang translated_kernel.c
+make
+./build/oslang --version
+./build/oslang check examples/kernel.os.lang
+./build/oslang build examples/kernel.os.lang -o translated_kernel.c
 ```
 
-The output contains the framebuffer drawing helpers and an `_main` entry point. The target OS still supplies the framebuffer and must provide the platform-specific startup/runtime support.
+If `-o` is omitted, the compiler writes a `.c` file next to the input. Run `sudo make install` to install the `oslang` command under `/usr/local/bin`.
+
+The generated C contains framebuffer drawing helpers and an `_main` entry point. The target OS still supplies framebuffer and platform-specific startup/runtime support.
 
 ## Language examples
 
@@ -57,8 +61,8 @@ for i in 0..20 {
 
 ## VS Code
 
-Copy `oslang-support` into your VS Code extensions directory and reload VS Code. For example, on Linux or macOS: `~/.vscode/extensions/oslang-support/`.
+Install the included `oslang-support-2.0.0.vsix` from VS Code's Extensions view using **Install from VSIX**, then reload VS Code.
 
 ## Tests
 
-Run `tests/run-tests.sh` to compile the compiler and run focused language/compiler checks.
+Run `make test` to build the native compiler, validate the example, compile its generated C, and check diagnostics.
