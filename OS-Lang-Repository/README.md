@@ -24,6 +24,18 @@ make
 
 If `-o` is omitted, the compiler writes a `.c` file next to the input. Run `sudo make install` to install the `oslang` command under `/usr/local/bin`.
 
+### Windows
+
+A prebuilt `oslang.exe` is included in this folder. Open PowerShell in `OS-Lang-Repository` and run:
+
+```powershell
+.\oslang.exe --version
+.\oslang.exe check .\examples\kernel.os.lang
+.\oslang.exe build .\examples\kernel.os.lang -o .\translated_kernel.c
+```
+
+No separate C compiler or `make` is needed to use the included Windows executable.
+
 The generated C contains framebuffer drawing helpers and an `_main` entry point. The target OS still supplies framebuffer and platform-specific startup/runtime support.
 
 ## Language examples
