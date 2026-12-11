@@ -1,0 +1,28 @@
+// OS-Lang 2.0 UI example
+let panel_x = 160
+let show_status = true
+color accent = #0078D4
+color success = green
+
+background slate
+taskbar black
+
+window x=$panel_x y=110 width=520 height=430 color=gray frame=accent title="OS LANG 2.0"
+text x=190 y=155 value="SYSTEM PANEL" color=white size=2
+
+button id=launch x=190 y=205 width=170 height=44 color=accent text="Start" on_click=launch_app
+button id=settings x=380 y=205 width=170 height=44 color=green text="Settings" on_click=open_settings
+
+if $show_status {
+    text x=190 y=275 value="SYSTEM STATUS" color=white
+    progress_bar x=190 y=300 width=360 height=14 value=3 max=5 color=success background=black
+} else {
+    text x=190 y=275 value="STATUS HIDDEN" color=yellow
+}
+
+circle x=570 y=165 radius=10 color=success
+
+// End is exclusive: draw 40 pixels across the screen.
+for dot in 0..40 {
+    pixel x=$dot y=600 color=accent
+}
